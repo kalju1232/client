@@ -21,6 +21,11 @@ loom {
 processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") { expand "version": project.version }
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
 }
-tasks.withType(JavaCompile).configureEach { options.release = 25 }
-java { sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25 }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
